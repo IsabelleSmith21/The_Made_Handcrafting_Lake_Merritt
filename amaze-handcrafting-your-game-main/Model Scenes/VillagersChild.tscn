@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dkxy7c3v2dx1i"]
+
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="1_r36c3"]
+[ext_resource type="ArrayMesh" uid="uid://biho370ngh462" path="res://Amaze Models/Antonio/Done/Piggyumbrella - LEBLOND Loris/Piggyumbrella.obj" id="2_gokx4"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q3fha"]
+points = PackedVector3Array(-0.037663154, 0.029590063, -0.09979299, 0.055355478, -0.008450519, 0.11157805, 0.046895027, -0.008450519, 0.11157805, -0.024984064, -0.13531427, 0.03123644, -0.058814287, -0.1014857, 0.027003316, 0.0426648, 0.12683725, 0.014325879, 0.029985707, -0.008450519, 0.018559001, 0.059585705, 0.12683725, 0.0058815656, -0.037663154, 0.059180126, -0.09979299, -0.024984064, -0.021139544, 0.03546956, -0.024984064, 0.0464911, -0.10825923, -0.012281792, -0.13531427, 0.03123644, -0.01651202, -0.10993622, 0.08196812, 0.051125254, -0.042279087, 0.09464555, -0.05457247, -0.10993622, 0.010092756, 0.008834573, -0.042279087, -0.0025627478, -0.0038213385, -0.10993622, 0.08620124, -0.037663154, 0.059180126, -0.11249235, 0.059585705, -0.021139544, 0.11157805, 0.059585705, 0.13531427, 0.010092756, 0.0003857091, 0.012662534, -0.049061306, -0.01651202, -0.1014857, 0.08196812, -0.012281792, 0.042279087, -0.011007061, -0.05457247, -0.11414824, 0.03123644, 0.055355478, 0.13531427, 0.0016484424, 0.046895027, -0.042279087, 0.08196812, -0.058814287, -0.10993622, 0.014325879, -0.0292027, 0.059180126, -0.11249235, 0.059585705, -0.016901039, 0.09887868, -0.041881792, 0.042279087, -0.09134867, -0.024984064, 0.038040582, -0.10402611, -0.024984064, -0.13531427, 0.039702687)
+
+[node name="Interactable Handracfted Object7" type="StaticBody3D" unique_id=1313284220 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+script = ExtResource("1_r36c3")
+title = "Villagers child"
+description = "This is a villager that is waiting on his final 3rd umbrella to react adulthood"
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1620555930]
+transform = Transform3D(-0.6914447, 0.049007766, -0.7207652, 0.020922074, 0.99863625, 0.047830466, 0.7221264, 0.017992204, -0.6915269, 0, 0, 0)
+mesh = ExtResource("2_gokx4")
+
+[node name="MeshInstance3D_col" type="StaticBody3D" parent="MeshInstance3D" unique_id=473385213]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/MeshInstance3D_col" unique_id=1885433652]
+shape = SubResource("ConvexPolygonShape3D_q3fha")

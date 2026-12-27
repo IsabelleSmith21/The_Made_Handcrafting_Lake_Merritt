@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://obtwpqx4s5nt"]
+
+[ext_resource type="Script" uid="uid://bj5wyiwgdtwjs" path="res://Assets/Scripts/dialogue_ui.gd" id="1_ethgc"]
+[ext_resource type="Texture2D" uid="uid://dtdwgwiscm1e1" path="res://Assets/Textures/clay tex.jpg" id="1_q8n66"]
+[ext_resource type="FontFile" uid="uid://tg2mxakujojo" path="res://Assets/Textures/Belanosima-Bold.ttf" id="2_3gjcu"]
+[ext_resource type="FontFile" uid="uid://7yiyfkcni660" path="res://Assets/Textures/Belanosima-Regular.ttf" id="3_ethgc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xl4hb"]
+font = ExtResource("2_3gjcu")
+font_size = 40
+font_color = Color(0.12591079, 0.12591085, 0.12591082, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_01l7h"]
+font = ExtResource("3_ethgc")
+font_size = 36
+font_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
+
+[node name="Dialogue UI" type="CanvasLayer" node_paths=PackedStringArray("title", "description")]
+offset = Vector2(456.545, 423.755)
+transform = Transform2D(1, 0, 0, 1, 456.545, 423.755)
+script = ExtResource("1_ethgc")
+title = NodePath("Title")
+description = NodePath("Description")
+
+[node name="Background" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(1600, 300)
+offset_left = -278.545
+offset_top = 321.245
+offset_right = 1321.455
+offset_bottom = 521.245
+texture = ExtResource("1_q8n66")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Title" type="Label" parent="."]
+offset_left = -242.54501
+offset_top = 346.245
+offset_right = 709.45496
+offset_bottom = 397.245
+text = "João Carlos da Silva Pereira"
+label_settings = SubResource("LabelSettings_xl4hb")
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="."]
+offset_left = -203.54501
+offset_top = 402.245
+offset_right = 1262.455
+offset_bottom = 575.245
+text = "bom dia moçada bonita eeeee"
+label_settings = SubResource("LabelSettings_01l7h")

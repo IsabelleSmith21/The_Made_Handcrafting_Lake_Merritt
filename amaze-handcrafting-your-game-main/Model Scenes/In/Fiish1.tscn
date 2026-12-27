@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://6sxx05e2qb4t"]
+
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="1_btn6k"]
+[ext_resource type="ArrayMesh" uid="uid://c0hlpoutyl3vn" path="res://Amaze Models/Antonio/Done/Fiiish - Tobias Schlucke/Fiiish.obj" id="2_rbd1m"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gyyo2"]
+points = PackedVector3Array(-0.014484521, -0.019171895, -0.11216001, 0.094080955, -0.030025851, -0.043408737, 0.094080955, -0.044513732, -0.043408737, -0.043421805, -0.08069359, 0.11578686, -0.010874268, 0.0821317, -0.021693034, -0.09409429, -0.019171895, -0.032550886, -6.6682696e-06, -0.08069359, -0.09044431, -0.025315281, 0.020610007, 0.09767532, 0.086823605, -0.030025851, 0.043408737, 0.050647397, 0.0061380644, -0.10130216, 0.036151122, -0.08069359, -0.09767532, 0.08561276, -0.048927557, 0.03765358, 0.0035851654, 0.078497775, -0.047035575, -0.09409429, -0.03726182, -0.032550886, -0.021705028, -0.08069359, 0.11578686, 0.094080955, -0.015569847, -0.06512444, 0.08321335, -0.011951863, 0.032550886, -0.03618288, 0.020610007, 0.09407115, -0.04705048, -0.033643838, -0.10130216, -0.028943954, -0.08069359, -0.0614976, 0.0072138384, 0.078497775, -0.021693034, 0.051172838, -0.07606545, -0.030700438, -0.010874268, 0.016992021, -0.09767532, 0.03254087, -0.051733762, -0.11216001, 0.061496574, 0.027845977, -0.05063975, 0.094080955, -0.055367686, -0.05063975, -0.09409429, -0.019171895, -0.021693034, -0.03981155, -0.04811578, -0.104929, 0.061496574, -0.055367686, -0.097697996, -0.010874268, 0.078497775, -0.0397819, 0.028912198, 0.0061380644, -0.108533174, -0.03618288, 0.0061380644, -0.0832133)
+
+[node name="Interactable Handracfted Object2" type="StaticBody3D" unique_id=700504258 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+script = ExtResource("1_btn6k")
+title = "Fiish1"
+description = "Watch out! I have a gun!"
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=947849304]
+transform = Transform3D(-0.6914447, 0.049007762, -0.7207651, 0.020922074, 0.9986362, 0.047830462, 0.7221264, 0.017992204, -0.6915269, 0, 0, 0)
+mesh = ExtResource("2_rbd1m")
+
+[node name="MeshInstance3D_col" type="StaticBody3D" parent="MeshInstance3D" unique_id=1129103927]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/MeshInstance3D_col" unique_id=2022518722]
+shape = SubResource("ConvexPolygonShape3D_gyyo2")

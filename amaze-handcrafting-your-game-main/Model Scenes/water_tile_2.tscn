@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://rp832jmtmtso"]
+
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="1_n1y5d"]
+[ext_resource type="Texture2D" uid="uid://bbuuyq7o67f0a" path="res://Amaze Models/Watertile2 - hapshapen/tex_u1_v1_diffuse.jpg" id="2_56t5k"]
+[ext_resource type="ArrayMesh" uid="uid://di1vawi1xnmgb" path="res://Amaze Models/Watertile2 - hapshapen/Watertile2.obj" id="3_vsypg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45jlg"]
+albedo_texture = ExtResource("2_56t5k")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7pc1u"]
+points = PackedVector3Array(-0.04532313, 0.00048571452, -0.15701905, -0.15703185, -0.03386116, -0.15296271, -0.14242862, -0.036272846, -0.1386764, -0.16121905, 0.010554014, 0.15534285, 0.15583785, -0.0336, 0.15012981, 0.16121905, 0.040790476, 0.15534285, -0.15583785, -0.0336, 0.15012981, 0.15111917, -0.039819047, -0.005821949, -0.1561691, 0.0055119735, -0.13680847, 0.16121905, 0.0055119735, -0.005821949, 0.005018369, -0.034777004, -0.15701905, -0.08562789, 0.015588163, -0.07636021, -0.13365069, -0.03638444, 0.13280359, -0.005018369, -0.004548435, -0.15701905, -0.12091428, 0.0055119735, -0.15701905, 0.16121905, -0.014624625, -0.0108669475, -0.10074612, 0.015588163, -0.015911948, 0.13307962, -0.0362269, 0.13223255, 0.16121905, 0.040790476, 0.15029785, -0.16121905, 0.0055119735, -0.12674905, -0.005018369, 0.0055119735, -0.11665905, 0.16121905, -0.034777004, 0.009221322, 0.005018369, -0.014624625, -0.15701905, 0.1561691, 0.040790476, 0.15029785, 0.16121905, 0.00048571452, -0.0108669475, -0.13098258, 0.0055119735, -0.15701905, 0.1461008, -0.039819047, -0.0108669475, -0.15568455, -0.014105902, -0.1516575, -0.16121905, 0.010554014, 0.14525285, -0.123578295, -0.036137514, 0.13649273, -0.04532313, 0.010554014, -0.10155463, -0.07555959, 0.015588163, -0.07636021)
+
+[node name="WaterTile2" type="StaticBody3D" unique_id=183715991 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(33.5, 0, 0, 0, 33.5, 0, 0, 0, 33.5, 0, 0, 0)
+script = ExtResource("1_n1y5d")
+title = "Water Tile 2"
+description = "Yep. That's definitely water!"
+mesh = NodePath("Watertile2")
+
+[node name="Watertile2" type="MeshInstance3D" parent="." unique_id=904981122]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_45jlg")
+mesh = ExtResource("3_vsypg")
+
+[node name="Watertile2_col" type="StaticBody3D" parent="Watertile2" unique_id=1698887346]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Watertile2/Watertile2_col" unique_id=1680238459]
+shape = SubResource("ConvexPolygonShape3D_7pc1u")

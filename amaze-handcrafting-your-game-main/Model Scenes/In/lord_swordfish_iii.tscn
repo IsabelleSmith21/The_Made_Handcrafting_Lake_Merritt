@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://uq40ckryvr7p"]
+
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="1_omw0f"]
+[ext_resource type="ArrayMesh" uid="uid://c7llbt6s7idbi" path="res://Amaze Models/Lord Sword Fish III/Lord_Swordfish.obj" id="2_pfhx5"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qdsog"]
+points = PackedVector3Array(-0.15570663, -0.126975, -0.21287222, 0.07987222, -0.028829474, 0.20597221, 0.07987222, -0.04190811, 0.20597221, 0.07987222, -0.12043568, -0.21287222, -0.09026411, 0.049716666, -0.2063124, -0.083722234, -0.13351431, 0.1666953, 0.07987222, 0.04315877, -0.18011414, 0.06676476, 0.049716666, 0.09470128, -0.16227221, -0.14007221, 0.048905548, 0.0013222359, -0.14007221, 0.20597221, -0.057531, 0.0039042756, 0.009628633, -0.031387173, -0.14007221, -0.21287222, -0.05101282, -0.10079914, 0.19941239, 0.07987222, -0.126975, -0.042685922, -0.16227221, -0.06806539, -0.18011414, -0.16227221, -0.13351431, 0.048905548, 0.027513467, -0.14007221, -0.095041476, -0.1295391, -0.14007221, -0.21287222, 0.07987222, 0.049716666, 0.081622645, -0.09680599, 0.04315877, -0.19323377, 0.0013222359, 0.023522235, 0.06850301, 0.06676476, 0.049716666, -0.18011414, 0.04059723, -0.022290155, 0.17977394, -0.15570663, -0.07462329, -0.08852266, -0.16227221, -0.14007221, -0.08852266, -0.024845293, 0.049716666, -0.062324382, -0.05101282, -0.10733846, 0.20597221, 0.04713911, -0.087701924, 0.20597221, 0.07987222, -0.10733846, -0.21287222, -0.07061476, 0.049716666, -0.2063124, -0.16227221, -0.11387778, -0.2063124, 0.014405999, 0.023522235, 0.08814146)
+
+[node name="Lord Swordfish III" type="StaticBody3D" unique_id=1925491918 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_omw0f")
+title = "Lord Swordfish III"
+description = "Fight with a sword? What am I, a peasant? I'll stick to my AK-47."
+mesh = NodePath("LordSwordfish")
+
+[node name="LordSwordfish" type="MeshInstance3D" parent="." unique_id=784914511]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("2_pfhx5")
+
+[node name="LordSwordfish_col" type="StaticBody3D" parent="LordSwordfish" unique_id=1937536400]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LordSwordfish/LordSwordfish_col" unique_id=857763709]
+shape = SubResource("ConvexPolygonShape3D_qdsog")

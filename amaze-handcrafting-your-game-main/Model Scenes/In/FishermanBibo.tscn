@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cjqw0gt3w8hj6"]
+
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="1_4akyv"]
+[ext_resource type="ArrayMesh" uid="uid://cnhnerj7fe1f8" path="res://Amaze Models/Antonio/Done/Fisherman_1 - Sarah Swati/Fisherman_1.obj" id="2_uy06y"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0v4n3"]
+points = PackedVector3Array(-0.14348888, 0.013388885, -0.1694179, 0.14117777, -0.020484079, 0.11519568, 0.12760761, -0.013711609, 0.12198938, -0.14348888, -0.05438889, 0.0813121, -0.06892271, -0.05438889, -0.21009518, -0.07569386, 0.05405555, -0.0881058, 0.012386731, -0.05438889, 0.21688887, 0.08015389, -0.05438889, -0.05422222, -0.06215157, 0.03371691, -0.1762116, 0.019157873, -0.006928524, 0.18296283, -0.14348888, -0.05438889, -0.21688887, -0.14348888, -0.013711609, 0.05422222, 0.14117777, -0.05438889, 0.11519568, -0.12991872, 0.047272466, -0.14907926, -0.14348888, -0.006928524, -0.21688887, 0.07338275, -0.020484079, -0.03388358, -0.09603515, 0.05405555, -0.09485704, 0.14117777, -0.020484079, 0.10165074, -0.07569386, 0.03371691, -0.18975654, -0.13668987, -0.047605805, 0.09485704, 0.120836474, -0.013711609, 0.13553432, 0.032728024, -0.006928524, 0.18296283, 0.10049518, -0.05438889, 0.16266666, -0.12991872, -0.006928524, 0.05422222, -0.07569386, 0.05405555, -0.10165074, 0.08015389, -0.047605805, -0.05422222, 0.012386731, -0.047605805, 0.21688887, -0.06892271, -0.047605805, -0.21009518, -0.14348888, 0.020161355, -0.12198938, -0.12991872, 0.047272466, -0.13553432, -0.04858142, 0.04048938, -0.10844444, 0.14117777, -0.05438889, 0.10165074)
+
+[node name="Interactable Handracfted Object3" type="StaticBody3D" unique_id=264404804 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+script = ExtResource("1_4akyv")
+title = "Fisherman Bibo"
+description = "Fish don’t even have thumbs to pull a trigger!"
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1645720595]
+transform = Transform3D(-0.6919914, 0.014495154, -0.7217601, 0.02094242, 0.99978065, 0, 0.72160184, -0.0151154045, -0.69214314, 0, 0, 0)
+mesh = ExtResource("2_uy06y")
+
+[node name="MeshInstance3D_col" type="StaticBody3D" parent="MeshInstance3D" unique_id=746835426]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/MeshInstance3D_col" unique_id=997866481]
+shape = SubResource("ConvexPolygonShape3D_0v4n3")

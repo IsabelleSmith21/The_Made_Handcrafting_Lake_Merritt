@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://clwm5kocxa01g"]
+
+[ext_resource type="Texture2D" uid="uid://dtdwgwiscm1e1" path="res://Textures/clay tex.jpg" id="1_bomeo"]
+[ext_resource type="PackedScene" uid="uid://obtwpqx4s5nt" path="res://Scenes/dialogue_ui.tscn" id="2_ft6ir"]
+[ext_resource type="Script" uid="uid://e0hadal0xjm3" path="res://Scripts/player.gd" id="3_kcpwn"]
+[ext_resource type="PackedScene" uid="uid://wnkbp467xuf5" path="res://Model Scenes/In/rocketlord's_house.tscn" id="4_6aily"]
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="4_w5d0p"]
+[ext_resource type="PackedScene" uid="uid://cpop6qdfb1l8m" path="res://Model Scenes/In/rocket_1.tscn" id="5_uev4k"]
+[ext_resource type="PackedScene" uid="uid://dx6v6f4y7c64s" path="res://Model Scenes/In/bar.tscn" id="6_uev4k"]
+[ext_resource type="PackedScene" uid="uid://uq40ckryvr7p" path="res://Model Scenes/In/lord_swordfish_iii.tscn" id="7_tmm6d"]
+[ext_resource type="PackedScene" uid="uid://w6mhap2y6470" path="res://Model Scenes/In/cliff.tscn" id="8_tmm6d"]
+[ext_resource type="PackedScene" uid="uid://yqmfhkbqr6bf" path="res://Model Scenes/swan.tscn" id="9_tmm6d"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pikka"]
+panorama = ExtResource("1_bomeo")
+
+[sub_resource type="Sky" id="Sky_ehkg6"]
+sky_material = SubResource("PanoramaSkyMaterial_pikka")
+
+[sub_resource type="Environment" id="Environment_r8g14"]
+background_mode = 2
+sky = SubResource("Sky_ehkg6")
+ambient_light_color = Color(0.27935672, 0.27935675, 0.2793567, 1)
+ambient_light_sky_contribution = 0.0
+tonemap_mode = 2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5708y"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oh1ms"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sfgsi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_oh1ms"]
+
+[node name="Walking_Test" type="Node3D" unique_id=1233586788]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1272500002]
+environment = SubResource("Environment_r8g14")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=838765815]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Dialogue UI" parent="." unique_id=1864489687 instance=ExtResource("2_ft6ir")]
+visible = false
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=596386397 node_paths=PackedStringArray("FLOOR", "DIALOGUE_UI")]
+script = ExtResource("3_kcpwn")
+SPEED = 5.0
+FLOOR = NodePath("../Floor")
+DIALOGUE_UI = NodePath("../Dialogue UI")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=525539429]
+mesh = SubResource("CapsuleMesh_5708y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=698000853]
+shape = SubResource("CapsuleShape3D_oh1ms")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=574381020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1122772103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.601377, 0)
+top_level = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2079493252]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
+shape = SubResource("BoxShape3D_sfgsi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=266387833]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
+mesh = SubResource("BoxMesh_oh1ms")
+
+[node name="Rocketlord\'s House" parent="." unique_id=2101919862 instance=ExtResource("4_6aily")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, -21.479576)
+
+[node name="Rocket 1" parent="." unique_id=1433673357 instance=ExtResource("5_uev4k")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+
+[node name="Bar" parent="." unique_id=2033482239 instance=ExtResource("6_uev4k")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -1.4741642, 5.4206085)
+
+[node name="Lord Swordfish III" parent="." unique_id=1925491918 instance=ExtResource("7_tmm6d")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.168966, -0.3032186, 2.7461493)
+
+[node name="Cliff" parent="." unique_id=775687045 instance=ExtResource("8_tmm6d")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -12.893565, -1.0843911, -0.091162205)
+
+[node name="Swan" parent="." unique_id=671650481 instance=ExtResource("9_tmm6d")]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, -2.0187187, 0, 0)
+
+[node name="Interactable Handracfted Object7" type="StaticBody3D" parent="." unique_id=1196358785]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+script = ExtResource("4_w5d0p")
+title = "Yellow House"
+description = "oooh im so yellow guys"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable Handracfted Object7" unique_id=993708675]
+transform = Transform3D(-0.6914447, 0.049007773, -0.7207653, 0.020922074, 0.99863636, 0.047830474, 0.7221264, 0.017992204, -0.691527, 0, -9.1098795, 28.251743)
+
+[node name="Interactable Handracfted Object8" type="StaticBody3D" parent="." unique_id=306513899]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+script = ExtResource("4_w5d0p")
+title = "Yellow House"
+description = "oooh im so yellow guys"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable Handracfted Object8" unique_id=2007644979]
+transform = Transform3D(-0.6914447, 0.049007773, -0.7207653, 0.020922074, 0.99863636, 0.047830474, 0.7221264, 0.017992204, -0.691527, 0, -9.1098795, 28.251743)
+
+[node name="Interactable Handracfted Object9" type="StaticBody3D" parent="." unique_id=564060099]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+script = ExtResource("4_w5d0p")
+title = "Yellow House"
+description = "oooh im so yellow guys"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable Handracfted Object9" unique_id=173860248]
+transform = Transform3D(-0.6914447, 0.049007773, -0.7207653, 0.020922074, 0.99863636, 0.047830474, 0.7221264, 0.017992204, -0.691527, 0, -9.1098795, 28.251743)
+
+[node name="Interactable Handracfted Object10" type="StaticBody3D" parent="." unique_id=1939809646]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+script = ExtResource("4_w5d0p")
+title = "Yellow House"
+description = "oooh im so yellow guys"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable Handracfted Object10" unique_id=589816869]
+transform = Transform3D(-0.6914447, 0.049007773, -0.7207653, 0.020922074, 0.99863636, 0.047830474, 0.7221264, 0.017992204, -0.691527, 0, -9.1098795, 28.251743)
+
+[node name="Interactable Handracfted Object11" type="StaticBody3D" parent="." unique_id=1358722162]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+script = ExtResource("4_w5d0p")
+title = "Yellow House"
+description = "oooh im so yellow guys"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable Handracfted Object11" unique_id=1308044921]
+transform = Transform3D(-0.6914447, 0.049007773, -0.7207653, 0.020922074, 0.99863636, 0.047830474, 0.7221264, 0.017992204, -0.691527, 0, -9.1098795, 28.251743)
+
+[node name="Interactable Handracfted Object12" type="StaticBody3D" parent="." unique_id=1189110278]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+script = ExtResource("4_w5d0p")
+title = "Yellow House"
+description = "oooh im so yellow guys"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable Handracfted Object12" unique_id=569864755]
+transform = Transform3D(-0.6914447, 0.049007773, -0.7207653, 0.020922074, 0.99863636, 0.047830474, 0.7221264, 0.017992204, -0.691527, 0, -9.1098795, 28.251743)
+
+[node name="Interactable Handracfted Object13" type="StaticBody3D" parent="." unique_id=1162301392]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -12.893565, -0.12560153, 2.7461493)
+script = ExtResource("4_w5d0p")
+title = "Yellow House"
+description = "oooh im so yellow guys"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable Handracfted Object13" unique_id=609447824]
+transform = Transform3D(-0.6914447, 0.049007773, -0.7207653, 0.020922074, 0.99863636, 0.047830474, 0.7221264, 0.017992204, -0.691527, 0, -9.1098795, 28.251743)

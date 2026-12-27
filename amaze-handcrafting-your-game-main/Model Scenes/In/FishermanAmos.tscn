@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dl8u57p4xwio"]
+
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="1_h0ggx"]
+[ext_resource type="ArrayMesh" uid="uid://bqncy8csjub27" path="res://Amaze Models/Fisherman_3 - Sarah Swati/Fisherman_3.obj" id="2_ijdld"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_07y5l"]
+points = PackedVector3Array(0.048490528, 0.20059694, 0.12025999, -0.21404137, -0.21574116, -0.13488542, -0.217, -0.21869987, 0.1570905, 0.22568832, -0.22399999, -0.028057525, -0.22229998, 0.13997807, -0.14004517, -0.217, 0.21869987, 0.1570905, 0.116273716, -0.21573444, 0.1549591, 0.09965873, 0.18896163, -0.0070657483, 0.21165581, -0.22399999, -0.09809315, 0.18367846, 0.04196711, 0.15387121, -0.18024626, -0.18896163, -0.1611, -0.20049877, 0.21571186, -0.013576722, -0.20826747, 0.10498355, -0.15403971, 0.12767993, 0.18896163, 0.027889024, 0.19077335, -0.20258105, 0.11469935, -0.011744057, 0.21586247, 0.14153464, -0.18024626, 0.18198903, -0.11208767, -0.19427879, 0.048983555, -0.1611, 0.2046834, -0.04196711, 0.13287944, 0.015013711, 0.19992355, 0.15319869, 0.12767993, 0.1749726, 0.07686984, 0.120663665, 0.19597806, 0.027889024, -0.22229998, 0.10498355, -0.15403971, -0.19041751, 0.19875859, -0.079614595, -0.18726254, -0.19597806, -0.1611, 0.19766714, -0.013989036, 0.14687395, 0.0683962, 0.1800918, 0.13330622, -0.21316846, 0.20140743, -0.03366002, -0.18024626, 0.1749726, -0.119084924, 0.0083992565, 0.21541171, 0.1345099, 0.19745816, -0.20921792, 0.09440515, 0.18238156, -0.1940239, 0.12703036)
+
+[node name="Interactable Handracfted Object" type="StaticBody3D" unique_id=3398264 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+script = ExtResource("1_h0ggx")
+title = "Fisherman Amos"
+description = "Damn you, fish with gun!"
+mesh = NodePath("Fisherman3")
+
+[node name="Fisherman3" type="MeshInstance3D" parent="." unique_id=947352695]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("2_ijdld")
+
+[node name="Fisherman3_col" type="StaticBody3D" parent="Fisherman3" unique_id=173857444]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fisherman3/Fisherman3_col" unique_id=50410163]
+shape = SubResource("ConvexPolygonShape3D_07y5l")

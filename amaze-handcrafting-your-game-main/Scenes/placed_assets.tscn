@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://daoc32s775o4r"]
+
+[ext_resource type="PackedScene" uid="uid://5xi86lvydy3j" path="res://Assets/guillermo.glb" id="2_57ms2"]
+[ext_resource type="PackedScene" uid="uid://bunor0cwa0ap6" path="res://Assets/yellowclayhouse.glb" id="4_mtbbo"]
+[ext_resource type="PackedScene" uid="uid://cfrl46g0i14vl" path="res://Assets/simpsonshouse.glb" id="5_1e8bb"]
+[ext_resource type="ArrayMesh" uid="uid://u0ek1ye2wdik" path="res://Assets/kiln_MDL.obj" id="5_57ms2"]
+[ext_resource type="ArrayMesh" uid="uid://kn8adkcngl7a" path="res://Assets/cracked_road_brick_MDL.obj" id="6_1e8bb"]
+[ext_resource type="Texture2D" uid="uid://dqraumx1uhqky" path="res://Assets/kiln_MTL_01.png" id="6_juork"]
+[ext_resource type="Texture2D" uid="uid://n6887jupgo4x" path="res://Assets/cracked_road_MTL.png" id="7_buaak"]
+[ext_resource type="ArrayMesh" uid="uid://cnxjt4mys38ed" path="res://Assets/cart_MDL.obj" id="8_rwc08"]
+[ext_resource type="Texture2D" uid="uid://ccwq5wwv0i1ay" path="res://Assets/cart_MTL_02.png" id="9_uwr4a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mtbbo"]
+albedo_texture = ExtResource("6_juork")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x3r0g"]
+albedo_texture = ExtResource("7_buaak")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bw6oo"]
+albedo_texture = ExtResource("9_uwr4a")
+
+[node name="Node3D" type="Node3D" unique_id=1067726744]
+
+[node name="guillermo" parent="." unique_id=971178602 instance=ExtResource("2_57ms2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1137694, 0, 2.1232228)
+
+[node name="yellowclayhouse" parent="." unique_id=1120027438 instance=ExtResource("4_mtbbo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4236387, 1.1920929e-07, -9.39811)
+
+[node name="simpsonshouse" parent="." unique_id=641598853 instance=ExtResource("5_1e8bb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4236387, 1.1920929e-07, -86.61525)
+
+[node name="KilnMdl" type="MeshInstance3D" parent="." unique_id=1983606197]
+transform = Transform3D(0.58, 0, 0, 0, 0.58, 0, 0, 0, 0.58, 30.39637, 0, -4.0835724)
+mesh = ExtResource("5_57ms2")
+surface_material_override/0 = SubResource("StandardMaterial3D_mtbbo")
+
+[node name="CrackedRoadBrickMdl" type="MeshInstance3D" parent="." unique_id=1598147336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.797754, 0, 31.704613)
+mesh = ExtResource("6_1e8bb")
+surface_material_override/0 = SubResource("StandardMaterial3D_x3r0g")
+
+[node name="CartMdl" type="MeshInstance3D" parent="." unique_id=1967091603]
+transform = Transform3D(0.71, 0, 0, 0, 0.71, 0, 0, 0, 0.71, -36.868225, 0, 13.411297)
+mesh = ExtResource("8_rwc08")
+surface_material_override/0 = SubResource("StandardMaterial3D_bw6oo")

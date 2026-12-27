@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cpop6qdfb1l8m"]
+
+[ext_resource type="Script" uid="uid://c55e7rvtwk0id" path="res://Scripts/interactable-data.gd" id="1_67p33"]
+[ext_resource type="ArrayMesh" uid="uid://oepncef2ne0u" path="res://Amaze Models/Rocket 1/Rocket_1.obj" id="2_nd4qd"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_et6rj"]
+points = PackedVector3Array(-0.089303166, 0.0023320238, 0.13330269, 0.08844921, -0.027286122, -0.014801099, -0.007821728, -0.012477049, -0.22215568, 0.02916942, 0.03936667, 0.22953303, -0.08056898, -0.0381, 0.213712, 0.058800615, -0.04210317, 0.22215568, -0.030040774, -0.04210317, -0.23700318, 0.02177467, 0.031958144, -0.08142924, -0.089303166, 0.03936667, 0.19993083, 0.03658157, -0.04210317, -0.22953303, 0.08844921, -0.005068525, -0.051780645, -0.089303166, -0.04210317, 0.10360769, -0.015233876, 0.031958144, -0.08142924, 0.03658157, -0.019877598, -0.23700318, 0.058800615, -0.019877598, 0.22953303, -0.0853, 0.037531886, 0.22632806, -0.030040774, -0.034694646, -0.23700318, 0.02916942, 0.02454962, 0.23700318, 0.08844921, -0.019877598, -0.06658175, 0.07022684, -0.036697675, -0.051388256, 0.042255655, -0.033390675, 0.22772989, -0.089303166, -0.027286122, 0.10360769, -0.015233876, 0.03936667, 0.19250709, -0.089303166, 0.02454962, 0.16290489, 0.08844921, -0.005068525, -0.044356897, 0.08062436, -0.031760518, -0.060719747, 0.02916942, 0.03936667, 0.21477833, 0.03658157, -0.034694646, -0.23700318, -0.015233876, -0.012477049, -0.21477833, 0.006950372, -0.019877598, -0.23700318, 0.006950372, -0.012477049, -0.22215568, -0.081891015, 0.03936667, 0.19250709)
+
+[node name="Rocket 1" type="StaticBody3D" unique_id=1433673357 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_67p33")
+title = "Rocket launcher"
+description = "!!!Pew Pew!!!"
+mesh = NodePath("Rocket1")
+
+[node name="Rocket1" type="MeshInstance3D" parent="." unique_id=636337578]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("2_nd4qd")
+
+[node name="Rocket1_col" type="StaticBody3D" parent="Rocket1" unique_id=1833059841]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocket1/Rocket1_col" unique_id=498663040]
+shape = SubResource("ConvexPolygonShape3D_et6rj")

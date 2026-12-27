@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://et0usn2dxnpr"
+path="res://.godot/imported/Photo_Frame.obj-131de49feea716dfa2bb10f88e887700.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Photo_Frame.obj-131de49feea716dfa2bb10f88e887700.mesh"]
+
+source_file="res://the_made_models/Photo_Frame/Photo_Frame.obj"
+dest_files=["res://.godot/imported/Photo_Frame.obj-131de49feea716dfa2bb10f88e887700.mesh", "res://.godot/imported/Photo_Frame.obj-131de49feea716dfa2bb10f88e887700.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://oepncef2ne0u"
+path="res://.godot/imported/Rocket_1.obj-e29b3eb3cfbe1eb38aa31833e86c007d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Rocket_1.obj-e29b3eb3cfbe1eb38aa31833e86c007d.mesh"]
+
+source_file="res://Amaze Models/Rocket 1/Rocket_1.obj"
+dest_files=["res://.godot/imported/Rocket_1.obj-e29b3eb3cfbe1eb38aa31833e86c007d.mesh", "res://.godot/imported/Rocket_1.obj-e29b3eb3cfbe1eb38aa31833e86c007d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

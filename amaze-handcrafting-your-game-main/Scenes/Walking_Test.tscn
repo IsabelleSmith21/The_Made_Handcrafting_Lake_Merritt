@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://h1svqje3tv6b"]
+
+[ext_resource type="PackedScene" uid="uid://obtwpqx4s5nt" path="res://Scenes/dialogue_ui.tscn" id="1_5708y"]
+[ext_resource type="Texture2D" uid="uid://dtdwgwiscm1e1" path="res://Textures/clay tex.jpg" id="1_sfgsi"]
+[ext_resource type="Script" uid="uid://e0hadal0xjm3" path="res://Scripts/player.gd" id="2_oh1ms"]
+[ext_resource type="Texture2D" uid="uid://dkc8dmp88tcac" path="res://Textures/Texturelabs_Fabric_184L.jpg" id="4_72rjt"]
+[ext_resource type="ArrayMesh" uid="uid://v6i6g3utlbs0" path="res://the_made_models/Photo_Frame.obj" id="6_r8g14"]
+[ext_resource type="PackedScene" uid="uid://ccug50bun0ew2" path="res://Model Scenes/In/Dock.tscn" id="9_62thd"]
+[ext_resource type="PackedScene" uid="uid://dl8u57p4xwio" path="res://Model Scenes/In/FishermanAmos.tscn" id="10_vklyp"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pikka"]
+panorama = ExtResource("1_sfgsi")
+
+[sub_resource type="Sky" id="Sky_ehkg6"]
+sky_material = SubResource("PanoramaSkyMaterial_pikka")
+
+[sub_resource type="Environment" id="Environment_r8g14"]
+background_mode = 2
+sky = SubResource("Sky_ehkg6")
+ambient_light_color = Color(0.27935672, 0.27935675, 0.2793567, 1)
+ambient_light_sky_contribution = 0.0
+tonemap_mode = 2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5708y"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oh1ms"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sfgsi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hpdeq"]
+albedo_texture = ExtResource("4_72rjt")
+
+[sub_resource type="BoxMesh" id="BoxMesh_oh1ms"]
+
+[node name="Walking_Test2" type="Node3D" unique_id=1233586788]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1272500002]
+environment = SubResource("Environment_r8g14")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=838765815]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Dialogue UI" parent="." unique_id=1864489687 instance=ExtResource("1_5708y")]
+visible = false
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=596386397 node_paths=PackedStringArray("FLOOR", "DIALOGUE_UI")]
+script = ExtResource("2_oh1ms")
+SPEED = 5.0
+JUMP_VELOCITY = 15.0
+RAY_LENGTH = 15
+FLOOR = NodePath("../Floor")
+DIALOGUE_UI = NodePath("../Dialogue UI")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=525539429]
+mesh = SubResource("CapsuleMesh_5708y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=698000853]
+shape = SubResource("CapsuleShape3D_oh1ms")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=574381020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1122772103]
+transform = Transform3D(76.666, 0, 0, 0, 1, 0, 0, 0, 115, -8.060535, -1.601377, 13.457535)
+top_level = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2079493252]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_sfgsi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=266387833]
+material_override = SubResource("StandardMaterial3D_hpdeq")
+mesh = SubResource("BoxMesh_oh1ms")
+
+[node name="Houses" type="Node" parent="." unique_id=66560798]
+
+[node name="Dock" parent="Houses" unique_id=1666336890 instance=ExtResource("9_62thd")]
+transform = Transform3D(75, 0, 0, 0, 75, 0, 0, 0, 75, 9.700791, -0.8930621, 13.728954)
+
+[node name="PhotoFrame" type="MeshInstance3D" parent="Houses" unique_id=180971470]
+transform = Transform3D(0.083042085, 0, 0.99654603, 0, 1, 0, -0.99654603, 0, 0.083042085, 19.577662, 1.9587296, 6.856676)
+mesh = ExtResource("6_r8g14")
+
+[node name="People" type="Node" parent="." unique_id=157560627]
+
+[node name="Amos" parent="People" unique_id=3398264 instance=ExtResource("10_vklyp")]
+transform = Transform3D(1.4324288, 0, 3.734722, 0, 4, 0, -3.734722, 0, 1.4324288, 18.825172, 0.5615773, 12.666466)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=309875042]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1427037025]
